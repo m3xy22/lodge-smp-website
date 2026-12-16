@@ -1,0 +1,4 @@
+Contact: https://discord.gg/4DtjrRRU2F
+Expires: 2027-12-05T00:00:00.000Z
+Preferred-Languages: en, cs
+Canonical: https://lodgesmp.net/.well-known/security.txt
