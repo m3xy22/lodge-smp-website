@@ -1,1036 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fcfbf7">
-
-  <title>The Lodge SMP | Cozy Minecraft Survival</title>
-  <meta name="description" content="Build, explore, and create on The Lodge SMP, a cozy modded Minecraft survival community.">
-
-  <link rel="icon" type="image/png" href="/assets/gallery/lodge-logo.png">
-  <link rel="apple-touch-icon" href="/assets/gallery/lodge-logo.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --background: #fcfbf7;
-      --surface: #ffffff;
-      --surface-soft: #f4f3ed;
-      --text: #252b25;
-      --muted: #72786f;
-      --green: #5e8461;
-      --green-dark: #426547;
-      --green-light: #e8eee5;
-      --border: #e8e7df;
-      --radius: 20px;
-      --shadow: 0 8px 30px rgba(35, 49, 34, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    /* HEADER */
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(252, 251, 247, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: -0.6px;
-      flex-shrink: 0;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
-    .brand small {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 600;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      line-height: 1.3;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .nav-links > a:not(.btn-discord-pill) {
-      color: #53594f;
-      transition: color 0.2s;
-    }
-
-    .nav-links > a:hover {
-      color: var(--green-dark);
-    }
-
-    .btn-discord-pill {
-      background: var(--green);
-      color: #fff !important;
-      border-radius: 999px;
-      padding: 10px 17px;
-      white-space: nowrap;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .btn-discord-pill:hover {
-      background: var(--green-dark);
-      transform: translateY(-1px);
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 82px 0 64px;
-      text-align: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 480px;
-      height: 480px;
-      top: -220px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(
-        circle,
-        rgba(94, 132, 97, 0.12),
-        transparent 70%
-      );
-      pointer-events: none;
-    }
-
-    .hero-content {
-      max-width: 850px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      background: var(--green-light);
-      color: var(--green-dark);
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      margin-bottom: 23px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.08;
-      letter-spacing: -4px;
-      font-weight: 800;
-    }
-
-    h1 span {
-      color: var(--green);
-    }
-
-    .hero-description {
-      max-width: 610px;
-      margin: 23px auto 0;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.9;
-    }
-
-    .server-card {
-      width: min(470px, 100%);
-      margin: 30px auto 0;
-      padding: 15px 18px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-      box-shadow: var(--shadow);
-    }
-
-    .server-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-
-    .server-address {
-      font-size: 15px;
-      font-weight: 800;
-      overflow-wrap: anywhere;
-    }
-
-    .btn-copy {
-      border: 0;
-      background: var(--green-light);
-      color: var(--green-dark);
-      min-height: 39px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* BUTTONS */
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
-    }
-
-    .btn-action {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      min-height: 47px;
-      padding: 12px 19px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .btn-action:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 7px 18px rgba(35, 49, 34, 0.09);
-    }
-
-    .btn-discord {
-      color: white;
-      background: var(--green);
-      border-color: var(--green);
-    }
-
-    .btn-discord:hover {
-      background: var(--green-dark);
-    }
-
-    .btn-apply {
-      color: white;
-      background: #303b30;
-      border-color: #303b30;
-    }
-
-    .btn-apply:hover {
-      background: #1f291f;
-    }
-
-    .btn-live {
-      color: var(--green-dark);
-      background: var(--green-light);
-      border-color: #dce7d8;
-    }
-
-    .btn-live:hover {
-      background: #dce8d8;
-    }
-
-    .btn-leaderboard,
-    .btn-early-access {
-      background: var(--surface);
-    }
-
-    .hero-note {
-      margin-top: 17px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    /* SHARED SECTIONS */
-
-    .section {
-      padding: 48px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 30px;
-    }
-
-    .section-kicker {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: clamp(26px, 4vw, 38px);
-      line-height: 1.25;
-      letter-spacing: -1.4px;
-    }
-
-    .section-description {
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* FEATURES */
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 25px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-    }
-
-    .feature-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: var(--green-light);
-      font-size: 22px;
-      margin-bottom: 18px;
-    }
-
-    .feature-card h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      letter-spacing: -0.4px;
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-      margin: 0;
-    }
-
-    /* COMMUNITY */
-
-    .community-panel {
-      background: #eef1e8;
-      border: 1px solid #e1e7da;
-      border-radius: 24px;
-      padding: 42px 25px;
-      text-align: center;
-    }
-
-    .community-panel p {
-      max-width: 560px;
-      margin: 14px auto 23px;
-      color: #646e60;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    /* RECENT PLAYERS */
-
-    .players-section {
-      padding-bottom: 65px;
-    }
-
-    .players-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .player-card {
-      min-width: 0;
-      min-height: 125px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 12px;
-      text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .player-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-    }
-
-    .player-skin {
-      display: block;
-      width: 76px;
-      height: 76px;
-      margin: 0 auto;
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
-
-    .player-placeholder {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface-soft);
-      border-radius: 12px;
-      color: var(--muted);
-      font-size: 28px;
-    }
-
-    .players-loading {
-      grid-column: 1 / -1;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 20px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-    }
-
-    .footer-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .footer-brand {
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .footer-copy {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 3px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 17px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .footer-links a:hover {
-      color: var(--green);
-    }
-
-    @media (max-width: 800px) {
-      .nav {
-        min-height: 68px;
-      }
-
-      .nav-links {
-        gap: 12px;
-      }
-
-      .nav-links > a:not(.btn-discord-pill) {
-        display: none;
-      }
-
-      .hero {
-        padding: 62px 0 46px;
-      }
-
-      h1 {
-        letter-spacing: -2.5px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-card {
-        padding: 22px;
-      }
-
-      .players-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        width: min(100% - 26px, 1120px);
-      }
-
-      .brand {
-        gap: 8px;
-        font-size: 14px;
-      }
-
-      .brand img {
-        width: 38px;
-        height: 38px;
-      }
-
-      .btn-discord-pill {
-        padding: 9px 12px;
-        font-size: 11px;
-      }
-
-      .hero {
-        padding-top: 48px;
-      }
-
-      h1 {
-        font-size: 43px;
-        letter-spacing: -2.5px;
-      }
-
-      .hero-description {
-        font-size: 14px;
-      }
-
-      .server-card {
-        padding: 13px;
-        gap: 8px;
-      }
-
-      .server-address {
-        font-size: 13px;
-      }
-
-      .hero-actions {
-        gap: 9px;
-      }
-
-      .btn-action {
-        min-height: 44px;
-        padding: 11px 13px;
-        font-size: 12px;
-      }
-
-      .section {
-        padding: 36px 0;
-      }
-
-      .players-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .community-panel {
-        padding: 32px 18px;
-      }
-
-      .footer-content {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lodge SMP · Whitelisted Minecraft 1.21.1 survival</title>
+  <meta name="description" content="A small whitelisted Minecraft survival server. 1.21.1 NeoForge, vanilla at heart with Create, Naturalist and a handful of comfort mods.">
+  <meta property="og:title" content="The Lodge SMP">
+  <meta property="og:description" content="Small whitelisted Minecraft survival. Vanilla at heart, a few good mods, a fire that's always lit.">
+  <meta name="theme-color" content="#070a14">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://mc-heads.net; font-src 'self'; connect-src 'none'; frame-src https://docs.google.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+  <link rel="canonical" href="https://lodgesmp.net/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="assets/fonts.css?v=20261216c">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://lodgesmp.net/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/style.css?v=20261216c">
 </head>
-
 <body>
 
-  <header class="site-header">
-    <div class="container nav">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="The Lodge SMP home">
+      <img class="brand-icon" src="assets/logo.svg" alt="" width="44" height="44">
+      <span class="brand-name">The Lodge<small>SMP · 1.21.1</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./" aria-current="page">Home</a>
+      <a href="members/">Lodgers</a>
+      <a href="live/">Live</a>
+      <a href="mods/">Modpack</a>
+      <a href="apply/">Apply</a>
+      <a class="btn btn--discord" href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer"><span data-icon="chat"></span>Discord</a>
+    </nav>
+  </div>
+</header>
 
-      <a class="brand" href="/" aria-label="The Lodge SMP homepage">
-        <img
-          src="/assets/gallery/lodge-logo.png"
-          alt="The Lodge SMP logo"
-          onerror="this.style.display='none'"
-        >
-        <span>
-          The Lodge SMP
-          <small>Find your place</small>
-        </span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="/mods/">Modpack</a>
-        <a href="/playtime/">Leaderboard</a>
-        <a class="btn-discord-pill"
-           href="https://discord.gg/4DtjrRRU2F"
-           target="_blank"
-           rel="noopener noreferrer">
-          Join Discord
-        </a>
-      </nav>
-
-    </div>
-  </header>
-
-  <main>
-
-    <!-- HERO -->
-
-    <section class="hero">
-      <div class="container hero-content">
-
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          Cozy Modded Survival
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <canvas class="scene" data-scene="lodge" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-brand">
+          <img class="hero-logo" src="assets/logo.svg" alt="" width="220" height="224">
+          <h1 class="logo">The<br>Lodge<span class="smp">SMP</span></h1>
         </div>
+        <p class="hero-tag">A small, whitelisted survival server. Vanilla at heart, a few good mods on top, and a fire that's always lit when you get back from the mines.</p>
 
-        <h1>
-          Your next adventure<br>
-          starts at <span>The Lodge.</span>
-        </h1>
-
-        <p class="hero-description">
-          A cozy Minecraft survival community built around exploration,
-          creativity, and making memories. Discover new wildlife, build
-          incredible creations, and find your place around the Lodge.
-        </p>
-
-        <div class="server-card">
+        <div class="server panel panel--night notch">
+          <img class="server-icon" src="assets/logo.svg" alt="">
           <div>
-            <span class="server-label">Minecraft Server IP</span>
-            <div class="server-address" id="server-ip">lodgesmp.net</div>
+            <div class="server-name">The Lodge SMP</div>
+            <div class="server-motd"><b>Cozy vanilla+</b> · Create · Naturalist · 1.21.1</div>
+            <div class="server-meta">
+              <span><span class="dot on"></span>Applications open</span>
+              <span>Whitelisted</span>
+            </div>
           </div>
-
-          <button class="btn-copy" id="copy-ip" type="button">
-            Copy IP
-          </button>
         </div>
-
-        <!-- MAIN BUTTONS: ALL FIVE LINKS PRESERVED -->
 
         <div class="hero-actions">
-
-          <a
-            href="https://discord.gg/4DtjrRRU2F"
-            class="btn-action btn-discord"
-            target="_blank"
-            rel="noopener noreferrer">
-            Join Discord
-          </a>
-
-          <a href="/apply/" class="btn-action btn-apply">
-            📝 Apply Here
-          </a>
-
-          <a
-            href="https://live.lodgesmp.net"
-            class="btn-action btn-live"
-            target="_blank"
-            rel="noopener noreferrer">
-            📡 Live Hub
-          </a>
-
-          <a href="/playtime/" class="btn-action btn-leaderboard">
-            🏆 Playtime Leaderboard
-          </a>
-
-          <!-- UPDATED MODRINTH LINK -->
-          <a
-            href="https://modrinth.com/project/wWebZiJl"
-            class="btn-action btn-early-access"
-            target="_blank"
-            rel="noopener noreferrer">
-            🌿 Get the Modpack
-          </a>
-
-        </div>
-
-        <p class="hero-note">
-          Minecraft 1.21.1 · NeoForge · Cozy Vanilla+ Survival
-        </p>
-
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-
-    <section class="section" id="features">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-kicker">Welcome to the Lodge</span>
-          <h2>A little more than vanilla.</h2>
-          <p class="section-description">
-            Familiar Minecraft survival, with extra things to discover.
-          </p>
-        </div>
-
-        <div class="features-grid">
-
-          <article class="feature-card">
-            <div class="feature-icon">🌲</div>
-            <h3>Build Your Home</h3>
-            <p>
-              Settle down, gather resources, build your dream base,
-              and create your own corner of the world.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">⚙️</div>
-            <h3>Create Something Amazing</h3>
-            <p>
-              Experiment with Create machinery, automate your projects,
-              and bring ambitious builds to life.
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon">🐾</div>
-            <h3>Explore the Wildlife</h3>
-            <p>
-              Discover new animals, explore the world, and make
-              every adventure a little more interesting.
-            </p>
-          </article>
-
+          <a class="btn btn--fire" href="apply/"><span data-icon="quill"></span>Apply to join</a>
+          <a class="btn" href="mods/"><span data-icon="chest"></span>See the modpack</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- COMMUNITY -->
+  <!-- SURFACE: THE MODPACK -->
+  <section class="section" id="pack" data-layer="Surface">
+    <div class="wrap hotbar-zone centered">
+      <div class="section-head reveal">
+        <h2 class="px-shadow">Nine mods worth knowing.</h2>
+        <p class="lede">Each slot is a mod from the Lodge modpack. Pick one to see what it adds. (Number keys 1&ndash;9 work too.)</p>
+      </div>
+      <div class="item-card panel notch reveal" aria-live="polite"></div>
+      <div class="hotbar reveal" data-hotbar role="toolbar" aria-label="Featured mods"></div>
+      <a class="more-link reveal" href="mods/">Everything in the pack &rarr;</a>
+    </div>
 
-    <section class="section">
-      <div class="container">
+    <div class="wrap sign-spot">
+      <div class="sign reveal">
+        <h3>The Lodge Rules</h3>
+        <ul>
+          <li>Respect Comes First</li>
+          <li>Keep It Clean</li>
+          <li>No Self-Promotion or Unapproved Advertising</li>
+          <li>Protect the Server &amp; Creators</li>
+          <li>Engage Positively</li>
+          <li>Zero Tolerance</li>
+          <li>Community Culture</li>
+        </ul>
+        <a class="sign-link" href="rules/">Read the full rules &rarr;</a>
+        <span class="post" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
 
-        <div class="community-panel">
-          <span class="section-kicker">Your place in the community</span>
+  <div class="ground" aria-hidden="true"></div>
 
-          <h2>There's room around the campfire.</h2>
-
-          <p>
-            Whether you're a builder, explorer, redstone enthusiast,
-            or just looking for a friendly place to play, The Lodge
-            is a place to make your own memories.
-          </p>
-
-          <div class="hero-actions">
-
-            <a href="/apply/" class="btn-action btn-apply">
-              📝 Apply Here
-            </a>
-
-            <a
-              href="https://discord.gg/4DtjrRRU2F"
-              class="btn-action btn-discord"
-              target="_blank"
-              rel="noopener noreferrer">
-              Join Our Discord
-            </a>
-
-            <a
-              href="https://live.lodgesmp.net"
-              class="btn-action btn-live"
-              target="_blank"
-              rel="noopener noreferrer">
-              📡 Visit Live Hub
-            </a>
-
+  <!-- DIRT: HOW TO JOIN -->
+  <section class="section strata" id="join" data-strata="dirt" data-layer="Dirt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="px-shadow">Three steps to the front door.</h2>
+        <p class="lede">The server is whitelisted, so every player is someone the owner has actually read about. It keeps the place small and friendly.</p>
+      </div>
+      <ol class="quests list-reset">
+        <li class="quest reveal">
+          <div class="quest-node" data-icon="quill"></div>
+          <div>
+            <h3><small>Step 01</small>Send an application</h3>
+            <p>A short form: your Minecraft name, a bit about how you play. The owner reads every one personally. <a href="apply/">Open the form</a>.</p>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- RECENT PLAYERS: SKINS ONLY -->
-
-    <section class="section players-section" id="players">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="section-kicker">The community</span>
-          <h2>Recent Players</h2>
-          <p class="section-description">
-            The latest adventurers to visit The Lodge.
-          </p>
-        </div>
-
-        <div id="recent-players" class="players-grid">
-          <div class="players-loading">
-            Loading recent players...
+        </li>
+        <li class="quest reveal">
+          <div class="quest-node" data-icon="campfire"></div>
+          <div>
+            <h3><small>Step 02</small>Install the pack</h3>
+            <p>Grab The Lodge pack from Modrinth with the Modrinth App or Prism. One click, everything matches the server. <a href="mods/#install">How to install</a>.</p>
           </div>
-        </div>
+        </li>
+        <li class="quest reveal">
+          <div class="quest-node" data-icon="sapling"></div>
+          <div>
+            <h3><small>Step 03</small>Join and settle in</h3>
+            <p>Once you're accepted you'll get the server IP. Add it to your server list, say hi in Discord and find yourself a spot.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-      </div>
-    </section>
+  <div class="edge" data-from="dirt" data-to="stone" aria-hidden="true"></div>
 
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer>
-    <div class="container footer-content">
-
+  <!-- STONE: COMMUNITY + FAQ -->
+  <section class="section strata" id="community" data-strata="stone" data-layer="Stone">
+    <div class="wrap">
       <div>
-        <div class="footer-brand">The Lodge SMP</div>
-        <div class="footer-copy">
-          Built for adventures, friendships, and good times.
+        <div class="section-head reveal">
+          <h2 class="px-shadow">Where everyone hangs out.</h2>
         </div>
-      </div>
-
-      <div class="footer-links">
-        <a href="/apply/">Apply Here</a>
-        <a
-          href="https://live.lodgesmp.net"
-          target="_blank"
-          rel="noopener noreferrer">Live Hub</a>
-        <a href="/mods/">Modpack</a>
-        <a href="/playtime/">Playtime Leaderboard</a>
-        <a
-          href="https://discord.gg/4DtjrRRU2F"
-          target="_blank"
-          rel="noopener noreferrer">Discord</a>
+        <div class="links links--row">
+          <a class="link-row panel reveal" href="members/">
+            <span data-icon="sapling"></span>
+            <div><b>The Lodgers</b><span>Meet the players and find their streams and channels.</span></div>
+            <span class="arrow">&rarr;</span>
+          </a>
+          <a class="link-row panel reveal" href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer">
+            <span data-icon="chat"></span>
+            <div><b>Discord</b><span>Announcements, modpack help, screenshots and chat.</span></div>
+            <span class="arrow">&rarr;</span>
+          </a>
+          <a class="link-row panel reveal" href="live/">
+            <span data-icon="signal"></span>
+            <div><b>Lodge Live</b><span>Watch Lodgers stream and see who's on air right now.</span></div>
+            <span class="arrow">&rarr;</span>
+          </a>
+        </div>
       </div>
 
     </div>
-  </footer>
 
-  <script>
-    /* COPY SERVER IP */
+    <div class="wrap faq-wrap" id="faq">
+      <div class="section-head reveal">
+        <h2 class="px-shadow">Questions people ask.</h2>
+      </div>
+      <div class="faq">
+        <details class="panel reveal"><summary>Java or Bedrock?</summary><p>Java only. The server runs NeoForge mods, and Bedrock can't load those.</p></details>
+        <details class="panel reveal"><summary>Do I need the modpack?</summary><p>Yes. Install the Lodge pack from Modrinth and you'll have exactly what the server runs, versions included. <a href="mods/#install">Install guide</a>.</p></details>
+        <details class="panel reveal"><summary>Which Minecraft version?</summary><p>1.21.1 with NeoForge. The launcher sets this up for you when you install the pack.</p></details>
+        <details class="panel reveal"><summary>Can my friend come too?</summary><p>Of course. Everyone gets whitelisted on their own, so ask them to send their own application.</p></details>
+        <details class="panel reveal"><summary>Can I stream or record?</summary><p>Creators are welcome. Mention your channel in the application.</p></details>
+      </div>
+    </div>
+  </section>
 
-    const copyButton = document.getElementById("copy-ip");
-    const serverIp = document.getElementById("server-ip");
+  <div class="edge" data-from="stone" data-to="deepslate" aria-hidden="true"></div>
 
-    copyButton.addEventListener("click", async function () {
-      const originalText = copyButton.textContent;
+  <!-- DEEPSLATE: FINAL CTA -->
+  <section class="section strata cta" data-strata="deepslate" data-layer="Deepslate" data-ores>
+    <div class="wrap cta-inner">
+      <h2 class="px-shadow reveal">You dug all the way down.<br>Might as well apply.</h2>
+      <div class="hero-actions reveal jc-center">
+        <a class="btn btn--fire" href="apply/"><span data-icon="quill"></span>Apply to join</a>
+        <a class="btn" href="rules/"><span data-icon="book"></span>Read the rules</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-      try {
-        await navigator.clipboard.writeText(
-          serverIp.textContent.trim()
-        );
-        copyButton.textContent = "Copied!";
-      } catch (error) {
-        const textArea = document.createElement("textarea");
-        textArea.value = serverIp.textContent.trim();
-        textArea.style.position = "fixed";
-        textArea.style.opacity = "0";
+<div class="edge" data-from="deepslate" data-to="bedrock" aria-hidden="true"></div>
+<div class="depth" aria-hidden="true"><b data-depth-y>Y 72</b><span data-depth-layer>Surface</span></div>
+<footer class="site-foot strata" data-strata="bedrock" data-layer="Bedrock">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><img class="brand-icon" src="assets/logo.svg" alt="" width="44" height="44"><span class="brand-name c-paper">The Lodge<small>SMP · 1.21.1</small></span></a>
+        <p class="foot-blurb">Small whitelisted survival on NeoForge.</p>
+      </div>
+      <div>
+        <h4>Server</h4>
+        <ul><li><a href="apply/">Apply</a></li><li><a href="members/">Lodgers</a></li><li><a href="mods/">Modpack</a></li><li><a href="rules/">Rules</a></li></ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul><li><a href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a href="live/">Lodge Live</a></li><li><a href="https://modrinth.com/project/wWebZiJl" target="_blank" rel="noopener noreferrer">Modrinth</a></li></ul>
+      </div>
+    </div>
+    <div class="fine"><span>© 2026 The Lodge SMP</span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span></div>
+  </div>
+</footer>
 
-        document.body.appendChild(textArea);
-        textArea.select();
-
-        const successful = document.execCommand("copy");
-        textArea.remove();
-
-        copyButton.textContent = successful ? "Copied!" : "Copy failed";
-      }
-
-      setTimeout(function () {
-        copyButton.textContent = originalText;
-      }, 1800);
-    });
-
-
-    /* RECENT PLAYERS
-       Restored original data endpoint:
-       /recent-players.json
-
-       Expected structure:
-       {
-         "players": [
-           {"uuid": "player-uuid"},
-           {"uuid": "another-player-uuid"}
-         ]
-       }
-
-       This panel intentionally shows SKINS ONLY.
-       No player usernames are displayed.
-    */
-
-    async function loadRecentPlayers() {
-      const container = document.getElementById("recent-players");
-
-      function showMessage(message) {
-        container.replaceChildren();
-
-        const messageElement = document.createElement("div");
-        messageElement.className = "players-loading";
-        messageElement.textContent = message;
-
-        container.appendChild(messageElement);
-      }
-
-      try {
-        const response = await fetch("/recent-players.json", {
-          cache: "no-store"
-        });
-
-        if (!response.ok) {
-          throw new Error("Recent players data unavailable");
-        }
-
-        const data = await response.json();
-
-        // Support the original { players: [...] } structure.
-        const players = Array.isArray(data)
-          ? data
-          : data.players;
-
-        if (!Array.isArray(players) || players.length === 0) {
-          showMessage("Be one of the first adventurers at The Lodge!");
-          return;
-        }
-
-        // Only display entries with UUIDs, newest entries first
-        // according to the order supplied by the JSON file.
-        const validPlayers = players
-          .filter(function (player) {
-            return player && typeof player.uuid === "string" &&
-              player.uuid.trim() !== "";
-          })
-          .slice(0, 5);
-
-        if (validPlayers.length === 0) {
-          showMessage("Recent player skins will appear here.");
-          return;
-        }
-
-        container.replaceChildren();
-
-        validPlayers.forEach(function (player) {
-          const card = document.createElement("div");
-          card.className = "player-card";
-
-          const image = document.createElement("img");
-          image.className = "player-skin";
-          image.alt = "Minecraft player skin";
-          image.loading = "lazy";
-
-          const uuid = encodeURIComponent(player.uuid.trim());
-
-          image.src = "https://mc-heads.net/avatar/" + uuid + "/128";
-
-          image.onerror = function () {
-            image.onerror = null;
-            image.style.display = "none";
-
-            const placeholder = document.createElement("div");
-            placeholder.className = "player-placeholder";
-            placeholder.textContent = "⛏";
-
-            card.appendChild(placeholder);
-          };
-
-          card.appendChild(image);
-          container.appendChild(card);
-        });
-
-      } catch (error) {
-        console.error("Could not load recent players:", error);
-
-        showMessage(
-          "Recent players are temporarily unavailable."
-        );
-      }
-    }
-
-    loadRecentPlayers();
-  </script>
-
+<script src="assets/icons.js?v=20261216c"></script>
+<script src="assets/scene.js?v=20261216c"></script>
+<script src="assets/strata.js?v=20261216c"></script>
+<script src="assets/main.js?v=20261216c"></script>
 </body>
 </html>

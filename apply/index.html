@@ -1,769 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Apply to Join | The Lodge SMP</title>
-
-  <meta name="description" content="Apply to join The Lodge SMP, a cozy Minecraft survival community built around creativity, friendships, and adventure.">
-  <meta name="theme-color" content="#fcfbf7">
-
-  <link rel="icon" type="image/png" href="/assets/gallery/logo.png">
-  <link rel="apple-touch-icon" href="/assets/gallery/logo.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --background: #fcfbf7;
-      --surface: #ffffff;
-      --soft: #f4f3ed;
-      --green: #5e8461;
-      --green-dark: #385840;
-      --text: #242a24;
-      --muted: #747b72;
-      --border: #e7e7df;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--background);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1080px, 90%);
-      margin: 0 auto;
-    }
-
-    /* NAVIGATION */
-
-    header {
-      background: rgba(252, 251, 247, 0.96);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-    }
-
-    .nav {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .nav-links a:not(.nav-cta) {
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--green-dark);
-    }
-
-    .nav-cta {
-      background: var(--green);
-      color: #fff;
-      padding: 11px 17px;
-      border-radius: 9px;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .nav-cta:hover {
-      background: var(--green-dark);
-      transform: translateY(-1px);
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 78px 0 65px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 0%, #e6eddf 0%, transparent 68%),
-        var(--background);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #e8eee3;
-      color: var(--green-dark);
-      border: 1px solid #dbe5d6;
-      padding: 7px 14px;
-      border-radius: 50px;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      margin-bottom: 23px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-    }
-
-    h1 {
-      font-size: clamp(36px, 6vw, 62px);
-      line-height: 1.12;
-      letter-spacing: -2.5px;
-      font-weight: 800;
-      max-width: 760px;
-      margin: 0 auto 22px;
-    }
-
-    h1 span {
-      color: var(--green);
-    }
-
-    .hero-description {
-      max-width: 620px;
-      margin: 0 auto;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.95;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 29px;
-    }
-
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 13px 21px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      transition: 0.2s;
-    }
-
-    .button-primary {
-      background: var(--green);
-      color: white;
-      box-shadow: 0 5px 15px rgba(56, 88, 64, 0.12);
-    }
-
-    .button-primary:hover {
-      background: var(--green-dark);
-      transform: translateY(-2px);
-    }
-
-    .button-secondary {
-      border: 1px solid var(--border);
-      background: white;
-    }
-
-    .button-secondary:hover {
-      border-color: var(--green);
-      color: var(--green-dark);
-    }
-
-    /* INFORMATION CARDS */
-
-    .info-section {
-      padding: 8px 0 55px;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 23px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .info-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(30, 45, 30, 0.05);
-    }
-
-    .info-icon {
-      width: 43px;
-      height: 43px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #edf2e9;
-      border-radius: 11px;
-      font-size: 20px;
-      margin-bottom: 15px;
-    }
-
-    .info-card h3 {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .info-card p {
-      font-size: 12px;
-      line-height: 1.85;
-      color: var(--muted);
-    }
-
-    /* APPLICATION FORM */
-
-    .application-section {
-      padding: 12px 0 85px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .section-heading .eyebrow {
-      margin-bottom: 14px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(27px, 4vw, 38px);
-      letter-spacing: -1.2px;
-      font-weight: 800;
-      margin-bottom: 9px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .form-wrapper {
-      max-width: 850px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 12px 35px rgba(30, 45, 30, 0.045);
-    }
-
-    .form-top {
-      padding: 25px 28px;
-      background: var(--soft);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .form-top h3 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-
-    .form-top p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .form-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 12px;
-      color: var(--green-dark);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .form-badge span {
-      width: 7px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-    }
-
-    .google-form {
-      display: block;
-      width: 100%;
-      height: 1600px;
-      border: 0;
-      background: white;
-    }
-
-    .form-bottom {
-      padding: 18px 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      background: #fff;
-    }
-
-    .form-bottom p {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .form-bottom a {
-      color: var(--green-dark);
-      font-weight: 800;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .privacy-note {
-      max-width: 850px;
-      margin: 20px auto 0;
-      padding: 19px 21px;
-      background: #edf2e9;
-      border: 1px solid #dbe5d6;
-      border-radius: 12px;
-      font-size: 12px;
-      line-height: 1.9;
-      color: var(--green-dark);
-    }
-
-    .privacy-note strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #202a22;
-      color: #e7ece4;
-      padding: 36px 0 25px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-brand {
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .footer-description {
-      color: #b8c4b6;
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: #d0d9ce;
-    }
-
-    .footer-links a:hover {
-      color: white;
-    }
-
-    .copyright {
-      color: #9eac9d;
-      font-size: 10px;
-      margin-top: 23px;
-      padding-top: 18px;
-      border-top: 1px solid #39443a;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 700px) {
-      .container {
-        width: 92%;
-      }
-
-      .nav {
-        min-height: 68px;
-        gap: 10px;
-      }
-
-      .brand {
-        font-size: 12px;
-        gap: 7px;
-      }
-
-      .brand img {
-        width: 34px;
-        height: 34px;
-      }
-
-      .nav-links {
-        gap: 10px;
-        font-size: 10px;
-      }
-
-      .nav-links .hide-mobile {
-        display: none;
-      }
-
-      .nav-cta {
-        padding: 10px 12px;
-      }
-
-      .hero {
-        padding: 57px 0 45px;
-      }
-
-      h1 {
-        letter-spacing: -1.5px;
-      }
-
-      .hero-description {
-        font-size: 12px;
-      }
-
-      .info-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .info-card {
-        padding: 18px;
-        display: flex;
-        gap: 14px;
-        align-items: flex-start;
-      }
-
-      .info-icon {
-        flex-shrink: 0;
-        margin-bottom: 0;
-      }
-
-      .form-top {
-        padding: 21px 18px;
-      }
-
-      .google-form {
-        height: 1750px;
-      }
-
-      .application-section {
-        padding-bottom: 55px;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .footer-links {
-        gap: 14px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .brand {
-        font-size: 10px;
-      }
-
-      .nav-links {
-        font-size: 9px;
-      }
-
-      .nav-cta {
-        padding: 9px 10px;
-      }
-
-      .hero-buttons .button {
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply · The Lodge SMP</title>
+  <meta name="description" content="Apply for the whitelist on The Lodge SMP, a small Minecraft survival server.">
+  <meta property="og:title" content="Apply · The Lodge SMP">
+  <meta name="theme-color" content="#070a14">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://mc-heads.net; font-src 'self'; connect-src 'none'; frame-src https://docs.google.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+  <link rel="canonical" href="https://lodgesmp.net/apply/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="../assets/fonts.css?v=20261216c">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://lodgesmp.net/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/style.css?v=20261216c">
 </head>
-
 <body>
 
-  <!-- NAVIGATION -->
-  <header>
-    <div class="container nav">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="The Lodge SMP home">
+      <img class="brand-icon" src="../assets/logo.svg" alt="" width="44" height="44">
+      <span class="brand-name">The Lodge<small>SMP · 1.21.1</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../members/">Lodgers</a>
+      <a href="../live/">Live</a>
+      <a href="../mods/">Modpack</a>
+      <a href="../apply/" aria-current="page">Apply</a>
+      <a class="btn btn--discord" href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer"><span data-icon="chat"></span>Discord</a>
+    </nav>
+  </div>
+</header>
 
-      <a class="brand" href="/" aria-label="The Lodge SMP homepage">
-        <img src="/assets/gallery/logo.png" alt="The Lodge SMP logo">
-        <span>THE LODGE SMP</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/" class="hide-mobile">Home</a>
-        <a href="/mods/" class="hide-mobile">Modpack</a>
-
-        <a
-          href="https://discord.gg/4DtjrRRU2F"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hide-mobile">
-          Discord
-        </a>
-
-        <a href="#application" class="nav-cta">Apply Now ↗</a>
-      </nav>
-
+<main>
+  <section class="hero hero--short">
+    <canvas class="scene" data-scene="lodge" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-inner"> 
+        <h1 class="page-title">Pull up a chair.</h1>
+        <p class="hero-tag">The Lodge is whitelisted and kept small on purpose. Tell us a bit about yourself and the owner will read it personally.</p>
+        <div class="hero-actions">
+          <a class="btn btn--fire" href="#application"><span data-icon="quill"></span>Start the application</a>
+        </div>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          MEMBER APPLICATIONS
+  <section class="section pt-s">
+    <div class="wrap split split--apply">
+      <div class="stack">
+        <div class="section-head reveal m-0"> 
+          <h2 class="px-shadow">Friendly people who like to play.</h2>
         </div>
-
-        <h1>
-          Your next adventure<br>
-          starts at <span>The Lodge.</span>
-        </h1>
-
-        <p class="hero-description">
-          We're looking for friendly players, creative builders, and
-          content creators to become part of our Minecraft community.
-          Whether you love exploring, building, creating machines, or
-          hanging out with other players, there's a place for you here.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#application" class="button button-primary">
-            Apply to Join the SMP ↗
-          </a>
-
-          <a href="/mods/" class="button button-secondary">
-            Explore Our Modpack
-          </a>
+        <div class="checklist reveal">
+          <div class="check"><i></i><div><b>Builders, explorers, tinkerers</b><span>Whether you live in Create or just want a nice cabin by a lake, you fit.</span></div></div>
+          <div class="check"><i></i><div><b>Creators welcome</b><span>Streamers and video makers are welcome to apply. Just mention your channel.</span></div></div>
+          <div class="check"><i></i><div><b>Kind and respectful</b><span>Everyone here shares one world. That's the only real requirement.</span></div></div>
         </div>
-
-      </div>
-    </section>
-
-    <!-- COMMUNITY HIGHLIGHTS -->
-    <section class="info-section">
-      <div class="container">
-
-        <div class="info-grid">
-
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🌲</div>
-            <div>
-              <h3>A Cozy Community</h3>
-              <p>
-                Meet other players, build something awesome, and help
-                make The Lodge feel like home.
-              </p>
-            </div>
-          </article>
-
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🎮</div>
-            <div>
-              <h3>Creators Welcome</h3>
-              <p>
-                Streamers, video creators, and players who simply love
-                Minecraft are all welcome to apply.
-              </p>
-            </div>
-          </article>
-
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">📝</div>
-            <div>
-              <h3>Owner Reviewed</h3>
-              <p>
-                Every application is reviewed personally by the server
-                owner. Applying does not guarantee acceptance.
-              </p>
-            </div>
-          </article>
-
+        <div class="panel panel--night reveal"> 
+          <p class="c-paper2">Double-check your Minecraft username, since that's what gets whitelisted. Every application is read by the owner, and applying doesn't guarantee a spot.</p>
+        </div>
+        <div class="after reveal">
+          <h3 class="after-title">After you hit submit</h3>
+          <ol class="after-steps list-reset">
+            <li><b>The owner reads it</b><span>Every application, personally. No bots, no auto-accept.</span></li>
+            <li><b>You get whitelisted</b><span>If it's a yes, the exact username you entered goes on the whitelist and you get the server IP.</span></li>
+            <li><b>Get ready while you wait</b><span>Install the <a class="link-fire" href="../mods/">Lodge pack</a> and join the <a class="link-fire" href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer">Discord</a> so you can hop on the moment you're in.</span></li>
+          </ol>
         </div>
       </div>
-    </section>
 
-    <!-- APPLICATION FORM -->
-    <section class="application-section" id="application">
-      <div class="container">
-
-        <div class="section-heading">
-
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            YOUR JOURNEY STARTS HERE
-          </div>
-
-          <h2>Join The Lodge</h2>
-
-          <p>
-            Tell us a little about yourself. It only takes a few minutes.
-          </p>
-
+      <div id="application" class="form-frame reveal">
+        <div class="book-head">
+          <b>Member application</b>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeAXozG_1HWbkxJUyB3RiCMF12TIP4J_9rNh5ovKfW4YFV52A/viewform" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a>
         </div>
-
-        <div class="form-wrapper">
-
-          <div class="form-top">
-            <h3>The Lodge SMP — Member Application</h3>
-
-            <p>
-              Answer the questions honestly so we can get to know you.
-            </p>
-
-            <div class="form-badge">
-              <span></span>
-              Applications reviewed by the owner
-            </div>
-          </div>
-
-          <!-- THE LODGE SMP GOOGLE FORM -->
-          <iframe
-            class="google-form"
-            src="https://docs.google.com/forms/d/e/1FAIpQLSeAXozG_1HWbkxJUyB3RiCMF12TIP4J_9rNh5ovKfW4YFV52A/viewform?embedded=true"
-            title="The Lodge SMP Member Application"
-            width="100%"
-            height="1600"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0">
-            Loading The Lodge SMP application form…
-          </iframe>
-
-          <div class="form-bottom">
-            <p>
-              Having trouble with the form?
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSeAXozG_1HWbkxJUyB3RiCMF12TIP4J_9rNh5ovKfW4YFV52A/viewform"
-                target="_blank"
-                rel="noopener noreferrer">
-                Open the application directly ↗
-              </a>
-            </p>
-          </div>
-
-        </div>
-
-        <div class="privacy-note">
-          <strong>Before you apply</strong>
-          Please make sure your Minecraft username is correct.
-          All applications are reviewed personally by the server owner.
-          We value friendly, respectful players who want to be part of
-          the community. Submitting an application does not guarantee
-          acceptance.
-        </div>
-
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeAXozG_1HWbkxJUyB3RiCMF12TIP4J_9rNh5ovKfW4YFV52A/viewform?embedded=true" title="The Lodge SMP member application" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox">Loading…</iframe>
       </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-
-      <div class="footer-content">
-
-        <div>
-          <div class="footer-brand">THE LODGE SMP</div>
-
-          <div class="footer-description">
-            A place to build, explore, and belong.
-          </div>
-        </div>
-
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="/">Home</a>
-          <a href="/mods/">Modpack</a>
-
-          <a
-            href="https://discord.gg/4DtjrRRU2F"
-            target="_blank"
-            rel="noopener noreferrer">
-            Discord
-          </a>
-
-          <a href="#application">Apply</a>
-        </nav>
-
-      </div>
-
-      <div class="copyright">
-        © 2026 The Lodge SMP. Minecraft is a trademark of Mojang Studios.
-        The Lodge SMP is not affiliated with or endorsed by Mojang.
-      </div>
-
     </div>
-  </footer>
+  </section>
+</main>
 
+<div class="ground" aria-hidden="true"></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../"><img class="brand-icon" src="../assets/logo.svg" alt="" width="44" height="44"><span class="brand-name c-paper">The Lodge<small>SMP · 1.21.1</small></span></a>
+        <p class="foot-blurb">Small whitelisted survival on NeoForge.</p>
+      </div>
+      <div>
+        <h4>Server</h4>
+        <ul><li><a href="../apply/">Apply</a></li><li><a href="../members/">Lodgers</a></li><li><a href="../mods/">Modpack</a></li><li><a href="../rules/">Rules</a></li></ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul><li><a href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a href="../live/">Lodge Live</a></li><li><a href="https://modrinth.com/project/wWebZiJl" target="_blank" rel="noopener noreferrer">Modrinth</a></li></ul>
+      </div>
+    </div>
+    <div class="fine"><span>© 2026 The Lodge SMP</span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span></div>
+  </div>
+</footer>
+
+<script src="../assets/icons.js?v=20261216c"></script>
+<script src="../assets/scene.js?v=20261216c"></script>
+<script src="../assets/main.js?v=20261216c"></script>
 </body>
 </html>
