@@ -27,33 +27,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const bar = document.querySelector("[data-filters]");
   const count = document.querySelector("[data-lodger-count]");
 
-  const card = (m, i) => `
-    <article class="lodger panel">
+  const card = (m) => `
+    <article class="lodger">
       <div class="lodger-stage">
-        <span class="nametag">${esc(m.name)}</span>
-        <img class="lodger-body" src="https://mc-heads.net/body/${encodeURIComponent(m.name)}/160" alt="${esc(m.name)}'s Minecraft skin" width="80" height="160" loading="lazy" referrerpolicy="no-referrer">
+        <img class="lodger-body" src="https://visage.surgeplay.com/full/512/${encodeURIComponent(m.name)}" alt="${esc(m.name)}'s Minecraft skin" loading="lazy" referrerpolicy="no-referrer">
+        ${m.socials.length ? `<div class="socials">${m.socials.map((s) => `
+          <a class="social" href="${esc(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(m.name)} on ${esc(S[s.key].label)}">${PixelIcons.svg(s.key)}</a>`).join("")}</div>` : ""}
       </div>
       <div class="lodger-info">
-        <span class="role role--${esc(m.roleKey)}">${esc(m.role)}</span>
         <h3>${esc(m.name)}</h3>
-        ${m.bio ? `<p>${esc(m.bio)}</p>` : ""}
-        ${m.socials.length ? `<div class="socials">${m.socials.map((s) => `
-          <a class="social" href="${esc(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(m.name)} on ${esc(S[s.key].label)}" data-tip="${esc(S[s.key].label)}">${PixelIcons.svg(s.key)}</a>`).join("")}</div>`
-        : `<p class="no-socials">No socials yet.</p>`}
+        <span class="role role--${esc(m.roleKey)}">${esc(m.role)}</span>
       </div>
     </article>`;
 
   const joinCard = `
-    <a class="lodger lodger--join panel" href="../apply/">
+    <a class="lodger lodger--join" href="../apply/">
       <div class="lodger-stage">
-        <span class="nametag">You?</span>
-        <img class="lodger-body ghost" src="https://mc-heads.net/body/MHF_Steve/160" alt="" width="80" height="160" loading="lazy" referrerpolicy="no-referrer">
+        <img class="lodger-body ghost" src="https://visage.surgeplay.com/full/512/MHF_Steve" alt="" loading="lazy" referrerpolicy="no-referrer">
       </div>
       <div class="lodger-info">
-        <span class="role role--member">Open spot</span>
-        <h3>Your card here</h3>
-        <p>Apply, get whitelisted, and you'll show up on this wall.</p>
-        <span class="join-cta">Apply to join &rarr;</span>
+        <h3>You?</h3>
+        <span class="role role--member">Apply to join</span>
       </div>
     </a>`;
 
@@ -64,6 +58,10 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.innerHTML = list.map(card).join("") + (current === "all" ? joinCard : "") +
       (list.length === 0 ? `<p class="empty">Nobody here yet. Streaming or making videos? Mention your channel in your application.</p>` : "");
     count.textContent = `${members.length} ${members.length === 1 ? "lodger" : "lodgers"}`;
+    grid.querySelectorAll(".lodger-body").forEach((img) => img.addEventListener("error", () => {
+      const name = img.src.split("/").pop();
+      img.src = `https://mc-heads.net/body/${name}/240`;
+    }, { once: true }));
     bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === current));
   }
 

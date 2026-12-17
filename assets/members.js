@@ -23,7 +23,6 @@
 window.LODGE_MEMBERS = [
   { name: "m3xytv", role: "Owner", bio: "Runs the Lodge and keeps the fire going.",
     socials: { twitch: "mexytv_", tiktok: "m3xytv", kofi: "m3xytv" } },
-  { name: "GriffinMylo", role: "Moderator", bio: "", socials: {} },
 ];
 
 window.LODGE_SOCIALS = {

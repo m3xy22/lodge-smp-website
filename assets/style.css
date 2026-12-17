@@ -583,30 +583,14 @@ section { position: relative; }
 .chip[aria-pressed="true"] span { color: var(--wood-1); }
 .lodger-count { font: .7rem/1 var(--font-tiny); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
 
-.lodgers { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.2rem; }
-.lodger { padding: 0; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; overflow: hidden; transition: transform .08s steps(2); }
-.lodger:hover { transform: translateY(-4px); }
-.lodger-stage {
-  position: relative; height: 230px; display: grid; place-items: end center; padding-bottom: 18px;
-  background:
-    linear-gradient(var(--moss-dk), var(--moss-dk)) bottom / 100% 14px no-repeat,
-    linear-gradient(#000, #000) bottom 14px left 0 / 100% 3px no-repeat,
-    radial-gradient(circle at 50% 75%, rgba(255,138,61,.22), transparent 60%),
-    linear-gradient(#0c1222, #1d2742);
-  box-shadow: inset 0 0 0 3px #000;
-}
-.lodger-body { width: 80px; height: 160px; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0,0,0,.45)); transition: transform .15s steps(3); }
-.lodger:hover .lodger-body { transform: translateY(-6px); }
-.lodger-body.ghost { opacity: .35; filter: grayscale(1) drop-shadow(0 6px 0 rgba(0,0,0,.45)); }
-.nametag {
-  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-  font: 500 .95rem/1 var(--font-pixel); color: #fff; white-space: nowrap;
-  background: rgba(0,0,0,.45); padding: .3rem .5rem .35rem;
-}
-.lodger-info { padding: 1.2rem 1.3rem 1.4rem; display: grid; gap: .55rem; align-content: start; }
-.lodger-info h3 { font-size: 1.45rem; color: var(--flame-hi); overflow-wrap: anywhere; }
-.lodger-info p { color: var(--paper-2); font-size: .97rem; }
-.lodger-info .no-socials { color: var(--muted); font-size: .9rem; }
+.lodgers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+@media (min-width: 760px) { .lodgers { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; } }
+.lodger { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 28px; border: 1px solid rgba(255,255,255,.12); background: rgba(22,32,52,.72); color: inherit; text-decoration: none; }
+.lodger-stage { position: relative; aspect-ratio: 3 / 4; display: flex; justify-content: center; align-items: center; background: #121a2e; }
+.lodger-body { position: absolute; top: 8%; left: 50%; height: 81%; width: auto; transform: translateX(-50%); }
+.lodger-body.ghost { opacity: .3; filter: grayscale(1); }
+.lodger-info { padding: 1rem clamp(.8rem, 4vw, 1.6rem) 1.2rem; display: grid; gap: .7rem; align-content: start; justify-items: start; }
+.lodger-info h3 { font: 700 clamp(1.05rem, 4.5vw, 1.45rem)/1.2 var(--font-body); color: #f2f4f8; overflow-wrap: anywhere; }
 .role { justify-self: start; font: .62rem/1 var(--font-tiny); letter-spacing: .1em; text-transform: uppercase; padding: .4rem .5rem; box-shadow: inset 0 0 0 2px #000; background: var(--night-2); color: var(--frost); }
 .role--owner { background: var(--flame); color: var(--wood-0); }
 .role--moderator { background: #3a5fbf; color: #fff; }
@@ -625,8 +609,17 @@ section { position: relative; }
   font: 500 .85rem/1 var(--font-pixel); color: var(--paper); white-space: nowrap; pointer-events: none;
   background: #120d0a; padding: .4rem .55rem; box-shadow: inset 0 0 0 2px #000, inset 0 0 0 4px var(--wood-3);
 }
-.lodger--join .lodger-info h3 { color: var(--paper); }
-.join-cta { font: 500 1rem/1 var(--font-pixel); color: var(--flame-hi); margin-top: .4rem; }
+.lodger .role { box-shadow: none; font: 700 .75rem/1.4 var(--font-body); letter-spacing: .12em; text-transform: uppercase; padding: .5rem .75rem; border-radius: 10px; background: rgba(159,176,200,.14); color: #b9c6da; }
+.lodger .role--owner { background: rgba(240,154,62,.14); color: #f09a3e; }
+.lodger .role--moderator { background: rgba(83,170,222,.14); color: #5cb4e6; }
+.lodger .role--creator { background: rgba(170,120,240,.16); color: #bb92f5; }
+.lodger .role--member { background: rgba(120,200,80,.14); color: #82cc55; }
+.lodger .socials { position: absolute; top: .65rem; right: .6rem; display: grid; gap: .35rem; }
+.lodger .social { box-shadow: none; width: clamp(34px, 9.5vw, 44px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); background: rgba(8,13,26,.65); }
+.lodger .social svg { width: 55%; height: 55%; filter: grayscale(1) brightness(1.35); }
+.lodger .social:hover, .lodger .social:focus-visible { background: #27334f; }
+.lodger .social:hover svg, .lodger .social:focus-visible svg { filter: none; }
+.lodger--join:hover { border-color: rgba(255,255,255,.35); }
 .lodgers .empty { grid-column: 1 / -1; color: var(--paper-2); padding: 2rem 0; }
 
 /* ---------- Lodge Live ---------- */
