@@ -149,10 +149,16 @@ document.addEventListener("DOMContentLoaded", () => {
     renderScreen(); renderBar(); renderList(); renderOnAir();
   }
 
+  // DecAPI sometimes returns its own server errors (SQL errors, stack traces, HTML)
+  // as a normal 200 response. Anything matching this is treated as a failed request.
+  const BAD = /SQLSTATE|Exception|Connection:|Duplicate entry|Integrity constraint|Stack trace|Whoops|Server Error|Internal Server|Bad Gateway|Service Unavailable|Too Many Requests|<\/?[a-z!]|\.php\b/i;
+
   async function text(url) {
     const r = await fetch(url, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" });
     if (!r.ok) throw new Error(r.status);
-    return (await r.text()).trim().slice(0, 160);
+    const body = (await r.text()).trim();
+    if (!body || body.length > 300 || BAD.test(body)) throw new Error("bad response");
+    return body.slice(0, 160);
   }
 
   async function check(c) {
@@ -160,12 +166,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const st = status.get(c.id);
     try {
       const up = await text(`https://decapi.me/twitch/uptime/${enc(c.handle)}`);
-      const live = /\b(second|minute|hour|day)s?\b/i.test(up) && !/offline|error|not found|invalid/i.test(up);
+      const live = /\b(second|minute|hour|day)s?\b/i.test(up) && !/offline|error|not found|invalid|exception/i.test(up);
       const parts = up.split(/,\s*/).filter((x) => !/second/.test(x));
       st.live = live;
       st.uptime = live ? (parts.length ? parts.slice(0, 2).join(", ") : "a few seconds") : "";
     } catch {
-      st.live = null;
+      // keep the last known status if we had one; only fall back to "unknown" on first failure
+      if (st.live === undefined) st.live = null;
     }
     render();
   }
@@ -176,8 +183,11 @@ document.addEventListener("DOMContentLoaded", () => {
       text(`https://decapi.me/twitch/title/${enc(c.handle)}`),
       text(`https://decapi.me/twitch/game/${enc(c.handle)}`),
     ]);
-    st.title = title.status === "fulfilled" ? title.value : "";
-    st.game = game.status === "fulfilled" ? game.value : "";
+    // on failure keep the last good value instead of showing junk
+    if (title.status === "fulfilled") st.title = title.value;
+    else if (st.title === undefined) st.title = "";
+    if (game.status === "fulfilled") st.game = game.value;
+    else if (st.game === undefined) st.game = "";
   }
 
   let busy = false;
