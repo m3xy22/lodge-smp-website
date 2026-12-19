@@ -33,6 +33,8 @@ window.LODGE_MEMBERS = [
     socials: { twitch: "edg200" } },
   { name: "CozyViolence", role: "Creator",
     socials: { twitch: "cozyviolence", tiktok: "cozyviolence" } },
+  { name: "Virtual_Paladin", role: "Creator",
+    socials: { twitch: "virtual_paladin1105", youtube: "virtualpaladin3507" } },
 ];
 
 window.LODGE_SOCIALS = {
