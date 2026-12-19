@@ -23,6 +23,16 @@
 window.LODGE_MEMBERS = [
   { name: "m3xytv", role: "Owner", bio: "Runs the Lodge and keeps the fire going.",
     socials: { twitch: "mexytv_", tiktok: "m3xytv", kofi: "m3xytv" } },
+  { name: "Nxghtlyy", role: "Creator",
+    socials: { twitch: "allnightdom", youtube: "AllNightDom", tiktok: "allnightdom" } },
+  { name: "Odiebee", role: "Creator",
+    socials: { twitch: "odiebeegaming", youtube: "odiebeegaming", tiktok: "odiebeegaming" } },
+  { name: "donnieboi4", role: "Creator",
+    socials: { twitch: "donnieboi4", tiktok: "donnieboi4ttv" } },
+  { name: "edg200", role: "Creator",
+    socials: { twitch: "edg200" } },
+  { name: "CozyViolence", role: "Creator",
+    socials: { twitch: "cozyviolence", tiktok: "cozyviolence" } },
 ];
 
 window.LODGE_SOCIALS = {
