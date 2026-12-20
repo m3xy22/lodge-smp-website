@@ -36,6 +36,7 @@ window.LODGE_MEMBERS = [
   { name: "Virtual_Paladin", role: "Creator",
     socials: { twitch: "virtual_paladin1105", youtube: "virtualpaladin3507" } },
   { name: "CheekyMonkeyXD", role: "Member" },
+  { name: "ImNotNotAutistic", role: "Member" },
 ];
 
 window.LODGE_SOCIALS = {
