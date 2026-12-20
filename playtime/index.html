@@ -1,1 +1,56 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playtime · The Lodge SMP</title>
+<style>
+:root{--bg:#070a14;--panel:#0e1322;--line:#1c2440;--text:#e8ebf5;--dim:#8a93b0;--ember:#f2a65a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:2rem;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0 0 28px}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:2rem 40px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
+li:first-child .rank{color:var(--ember);font-weight:700}
+img{width:40px;height:40px;border-radius:6px;image-rendering:pixelated;background:var(--panel)}
+.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:4px;background:var(--panel);border-radius:2px;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ember);border-radius:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
+.msg{color:var(--dim);padding:24px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Playtime</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <ol id="list"></ol>
+</main>
+<script>
+const fmt = s => {
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+};
+const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('playtime.json', {cache: 'no-store'})
+  .then(r => r.json())
+  .then(({updated, players}) => {
+    const sub = document.getElementById('sub'), list = document.getElementById('list');
+    if (!players.length) { sub.textContent = 'No playtime recorded yet.'; return; }
+    const max = players[0].seconds;
+    sub.textContent = 'Updated ' + new Date(updated * 1000).toLocaleString();
+    list.innerHTML = players.map((p, i) => `
+      <li>
+        <span class="rank">${i + 1}</span>
+        <img src="https://mc-heads.net/avatar/${p.uuid}/40" alt="" loading="lazy">
+        <div><div class="name">${esc(p.name)}</div><div class="bar"><i style="width:${Math.max(2, p.seconds / max * 100)}%"></i></div></div>
+        <span class="time">${fmt(p.seconds)}</span>
+      </li>`).join('');
+  })
+  .catch(() => { document.getElementById('sub').textContent = 'Couldn’t load playtime.json. Run playtime.py first.'; });
+</script>
+</body>
+</html>
