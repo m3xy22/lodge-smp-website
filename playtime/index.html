@@ -1,56 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playtime · The Lodge SMP</title>
-<style>
-:root{--bg:#070a14;--panel:#0e1322;--line:#1c2440;--text:#e8ebf5;--dim:#8a93b0;--ember:#f2a65a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:640px;margin:0 auto;padding:40px 16px 64px}
-h1{font-size:2rem;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--dim);margin:0 0 28px}
-ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-li{display:grid;grid-template-columns:2rem 40px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.rank{color:var(--dim);text-align:right;font-variant-numeric:tabular-nums}
-li:first-child .rank{color:var(--ember);font-weight:700}
-img{width:40px;height:40px;border-radius:6px;image-rendering:pixelated;background:var(--panel)}
-.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar{height:4px;background:var(--panel);border-radius:2px;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--ember);border-radius:2px}
-.time{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
-.msg{color:var(--dim);padding:24px 0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playtime · The Lodge SMP</title>
+  <meta name="description" content="Who has spent the most time at The Lodge SMP. Playtime leaderboard for the server.">
+  <meta property="og:title" content="Playtime · The Lodge SMP">
+  <meta name="theme-color" content="#070a14">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://mc-heads.net; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+  <link rel="canonical" href="https://lodgesmp.net/playtime/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="../assets/fonts.css?v=20261217b">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://lodgesmp.net/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../assets/style.css?v=20261217b">
+  <link rel="stylesheet" href="playtime.css?v=2">
 </head>
 <body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="The Lodge SMP home">
+      <img class="brand-icon" src="../assets/logo.svg" alt="" width="44" height="44">
+      <span class="brand-name">The Lodge<small>SMP · 1.21.1</small></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../members/">Lodgers</a>
+      <a href="../live/">Live</a>
+      <a href="../playtime/" aria-current="page">Playtime</a>
+      <a href="../mods/">Modpack</a>
+      <a href="../apply/">Apply</a>
+      <a class="btn btn--discord" href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer"><span data-icon="chat"></span>Discord</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <h1>Playtime</h1>
-  <p class="sub" id="sub">Loading…</p>
-  <ol id="list"></ol>
+  <section class="hero hero--short">
+    <canvas class="scene" data-scene="lodge" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-inner">
+        <h1 class="page-title">Playtime</h1>
+        <p class="hero-tag">Who has spent the most hours by the fire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-s">
+    <div class="wrap">
+      <div class="panel pt-board">
+        <p class="pt-updated" id="pt-updated">Loading&hellip;</p>
+        <ol class="pt-list list-reset" id="pt-list"></ol>
+      </div>
+    </div>
+  </section>
 </main>
-<script>
-const fmt = s => {
-  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
-};
-const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch('playtime.json', {cache: 'no-store'})
-  .then(r => r.json())
-  .then(({updated, players}) => {
-    const sub = document.getElementById('sub'), list = document.getElementById('list');
-    if (!players.length) { sub.textContent = 'No playtime recorded yet.'; return; }
-    const max = players[0].seconds;
-    sub.textContent = 'Updated ' + new Date(updated * 1000).toLocaleString();
-    list.innerHTML = players.map((p, i) => `
-      <li>
-        <span class="rank">${i + 1}</span>
-        <img src="https://mc-heads.net/avatar/${p.uuid}/40" alt="" loading="lazy">
-        <div><div class="name">${esc(p.name)}</div><div class="bar"><i style="width:${Math.max(2, p.seconds / max * 100)}%"></i></div></div>
-        <span class="time">${fmt(p.seconds)}</span>
-      </li>`).join('');
-  })
-  .catch(() => { document.getElementById('sub').textContent = 'Couldn’t load playtime.json. Run playtime.py first.'; });
-</script>
+
+<div class="ground" aria-hidden="true"></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../"><img class="brand-icon" src="../assets/logo.svg" alt="" width="44" height="44"><span class="brand-name c-paper">The Lodge<small>SMP · 1.21.1</small></span></a>
+        <p class="foot-blurb">Small whitelisted survival on NeoForge.</p>
+      </div>
+      <div>
+        <h4>Server</h4>
+        <ul><li><a href="../apply/">Apply</a></li><li><a href="../members/">Lodgers</a></li><li><a href="../playtime/">Playtime</a></li><li><a href="../mods/">Modpack</a></li><li><a href="../rules/">Rules</a></li></ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul><li><a href="https://discord.gg/4DtjrRRU2F" target="_blank" rel="noopener noreferrer">Discord</a></li><li><a href="../live/">Lodge Live</a></li><li><a href="https://modrinth.com/project/wWebZiJl" target="_blank" rel="noopener noreferrer">Modrinth</a></li></ul>
+      </div>
+    </div>
+    <div class="fine"><span>© 2026 The Lodge SMP</span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span></div>
+  </div>
+</footer>
+
+<script src="../assets/icons.js?v=20261217b"></script>
+<script src="../assets/scene.js?v=20261217b"></script>
+<script src="../assets/main.js?v=20261217b"></script>
+<script src="playtime.js?v=2"></script>
 </body>
 </html>

@@ -37,6 +37,14 @@
         mid.appendChild(bar);
         li.appendChild(mid);
         li.appendChild(el('span', 'pt-time', fmt(p.seconds)));
+        var stats = el('dl', 'pt-stats');
+        Object.keys(p.stats || {}).forEach(function (label) {
+          var box = el('div');
+          box.appendChild(el('dt', '', label));
+          box.appendChild(el('dd', '', p.stats[label]));
+          stats.appendChild(box);
+        });
+        li.appendChild(stats);
         list.appendChild(li);
       });
     })
