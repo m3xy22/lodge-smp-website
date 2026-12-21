@@ -1,0 +1,95 @@
+name: Update playtime
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix renamed uploads
+        run: |
+          fix() { if [ -f "playtime/$1" ]; then mv -f "playtime/$1" "playtime/$2"; fi; }
+          fix 'index 15.html' index.html
+          fix 'playtime 2.js' playtime.js
+          fix 'playtime 2.css' playtime.css
+      - name: Read the Pixly leaderboard
+        run: |
+          python3 - <<'PY'
+          import json, re, time, urllib.request
+          from html.parser import HTMLParser
+
+          URL = 'https://pixly.gg/hub/the-lodge-smp-jac28qsq/leaderboard/'
+          OUT = 'playtime/playtime.json'
+
+          class Table(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.rows, self.row, self.cell = [], None, None
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'tr':
+                      self.row = {'cells': [], 'uuid': None, 'name': ''}
+                  elif tag in ('td', 'th') and self.row is not None:
+                      self.cell = []
+                  elif tag == 'a' and self.row is not None:
+                      m = re.search(r'/player/([0-9a-f-]{36})', dict(attrs).get('href') or '')
+                      if m:
+                          self.row['uuid'], self.in_name = m.group(1), True
+              def handle_endtag(self, tag):
+                  if tag == 'a':
+                      self.in_name = False
+                  elif tag in ('td', 'th') and self.cell is not None:
+                      self.row['cells'].append(' '.join(''.join(self.cell).split()))
+                      self.cell = None
+                  elif tag == 'tr' and self.row is not None:
+                      self.rows.append(self.row)
+                      self.row = None
+              def handle_data(self, data):
+                  if self.cell is not None:
+                      self.cell.append(data)
+                  if self.row is not None and self.in_name:
+                      self.row['name'] += data
+              in_name = False
+
+          req = urllib.request.Request(URL, headers={'User-Agent': 'lodgesmp.net playtime sync'})
+          table = Table()
+          table.feed(urllib.request.urlopen(req, timeout=30).read().decode('utf-8'))
+
+          col = next(r['cells'].index('Playtime') for r in table.rows if 'Playtime' in r['cells'])
+          labels = ['Deaths', 'Blocks mined', 'Distance', 'Advancements']
+          head = next(r['cells'] for r in table.rows if 'Playtime' in r['cells'])
+          cols = {label: head.index(label) for label in labels}
+          units = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}
+          players = []
+          for r in table.rows:
+              if not r['uuid']:
+                  continue
+              parts = re.findall(r'([\d,]+)\s*([dhms])', r['cells'][col])
+              seconds = sum(int(n.replace(',', '')) * units[u] for n, u in parts)
+              players.append({'name': r['name'].strip(), 'uuid': r['uuid'], 'seconds': seconds,
+                              'stats': {label: r['cells'][i] for label, i in cols.items()}})
+          if not players:
+              raise SystemExit('No players found, keeping the old file')
+          players.sort(key=lambda p: -p['seconds'])
+
+          old = json.load(open(OUT))
+          if old.get('players') != players:
+              json.dump({'updated': int(time.time()), 'players': players}, open(OUT, 'w'))
+          PY
+      - name: Save changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Update playtime'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
